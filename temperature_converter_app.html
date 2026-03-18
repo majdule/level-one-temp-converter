@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temperature Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 320px;
+    }
+
+    h2 {
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .result {
+      margin-top: 16px;
+      font-size: 18px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Temperature Converter</h2>
+
+    <input type="number" id="value" placeholder="Enter value" />
+
+    <select id="unit">
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+    </select>
+
+    <button onclick="handleConvert()">Convert</button>
+
+    <div id="error" class="error"></div>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    /**
+     * Converts temperature between Celsius and Fahrenheit.
+     *
+     * @param {number} value
+     * @param {"C"|"F"} fromUnit
+     * @returns {{ value: number, unit: string }}
+     */
+    function convertTemperature(value, fromUnit) {
+      if (typeof value !== "number" || isNaN(value)) {
+        throw new Error("Value must be a valid number.");
+      }
+
+      if (fromUnit !== "C" && fromUnit !== "F") {
+        throw new Error("Unit must be 'C' or 'F'.");
+      }
+
+      let result;
+      let unit;
+
+      if (fromUnit === "C") {
+        result = (value * 9) / 5 + 32;
+        unit = "F";
+      } else {
+        result = ((value - 32) * 5) / 9;
+        unit = "C";
+      }
+
+      return {
+        value: Math.round(result * 100) / 100,
+        unit
+      };
+    }
+
+    function handleConvert() {
+      const valueInput = document.getElementById("value").value;
+      const unit = document.getElementById("unit").value;
+      const resultEl = document.getElementById("result");
+      const errorEl = document.getElementById("error");
+
+      resultEl.textContent = "";
+      errorEl.textContent = "";
+
+      try {
+        const value = parseFloat(valueInput);
+        const result = convertTemperature(value, unit);
+
+        resultEl.textContent = `${result.value} °${result.unit}`;
+      } catch (err) {
+        errorEl.textContent = err.message;
+      }
+    }
+  </script>
+</body>
+</html>
